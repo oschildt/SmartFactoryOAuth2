@@ -18,10 +18,26 @@ interface ITokenStorage extends IInitable
      * Implementations must use constant-time hash comparison and must never return recoverable stored
      * bearer tokens.
      *
-     * @param array<string, mixed> &$token_record
-     * Input: user_id, client_id and exactly one of access_token or refresh_token. Output: the matching
-     * record with expiry, last_activity, family_id and token hashes; only the supplied raw lookup
-     * token may remain in the array.
+     * @param array{
+     *     user_id: non-empty-string,
+     *     client_id: non-empty-string,
+     *     access_token?: non-empty-string,
+     *     refresh_token?: non-empty-string,
+     *     ...<string, mixed>
+     * } &$token_record
+     * Lookup input. Provide exactly one of access_token or refresh_token.
+     *
+     * - $token_record["user_id"] - the user identifier bound to the session.
+     *
+     * - $token_record["client_id"] - the client identifier bound to the session.
+     *
+     * - $token_record["access_token"] - the raw access identifier to look up when searching by access token.
+     *
+     * - $token_record["refresh_token"] - the raw refresh token to look up when searching by refresh token.
+     *
+     * On success, the array contains the matching user_id, client_id, family_id, access_token_hash,
+     * refresh_token_hash, access_token_expire, refresh_token_expire and last_activity. Hashes are
+     * SHA-256 and timestamps are integer Unix seconds. The array may retain the supplied raw lookup token.
      *
      * @return void
      * Replaces the array only on success; missing records throw.
@@ -44,20 +60,43 @@ interface ITokenStorage extends IInitable
      * Exactly one active record per pair is permitted. Replacement starts a new family, so replay of
      * an older family cannot revoke the newly authenticated session.
      *
-     * @param array<string, mixed> &$token_record
-     * A record containing nonempty string user_id, client_id, access_token and refresh_token, and
-     * integer Unix timestamps access_token_expire, refresh_token_expire and last_activity. Raw tokens
-     * are inputs only: persist SHA-256 hashes, never recoverable bearer credentials. The caller must
-     * not rely on storage mutating this array.
+     * @param array{
+     *     user_id: non-empty-string,
+     *     client_id: non-empty-string,
+     *     access_token: non-empty-string,
+     *     refresh_token: non-empty-string,
+     *     access_token_expire: non-negative-int,
+     *     refresh_token_expire: non-negative-int,
+     *     last_activity: non-negative-int,
+     *     ...<string, mixed>
+     * } &$token_record
+     * The new session record to persist.
+     *
+     * - $token_record["user_id"] - the user identifier bound to the session.
+     *
+     * - $token_record["client_id"] - the client identifier bound to the session.
+     *
+     * - $token_record["access_token"] - the new opaque access identifier carried in the signed JWT.
+     *
+     * - $token_record["refresh_token"] - the new raw refresh token.
+     *
+     * - $token_record["access_token_expire"] - the access-token expiry as a Unix timestamp, later than last_activity.
+     *
+     * - $token_record["refresh_token_expire"] - the refresh-token expiry as a Unix timestamp, later than last_activity.
+     *
+     * - $token_record["last_activity"] - the initial session activity time as a Unix timestamp.
+     *
+     * Persist only SHA-256 hashes of the raw token inputs. Callers can pass a complete record and
+     * implementations may leave the array unchanged.
      *
      * @return void
      * Commits the complete record or preserves the previous session on failure.
      *
      * @throws \OAuth2\MissingParametersException
-     * If a required lookup value is null or empty.
+     * If a required identifier or token in the record is absent, null or empty.
      *
      * @throws \OAuth2\InvalidTokenException
-     * If a value is invalid, a token is unknown, or consumed-token reuse is detected.
+     * If a record field is invalid or a new token conflicts with an existing credential.
      *
      * @throws \OAuth2\AuthSystemException
      * If storage cannot read, validate, lock or persist session state.
@@ -76,20 +115,44 @@ interface ITokenStorage extends IInitable
      * @param ?string $refresh_token
      * The previous refresh token to consume exactly once.
      *
-     * @param array<string, mixed> &$token_record
-     * A record containing nonempty string user_id, client_id, access_token and refresh_token, and
-     * integer Unix timestamps access_token_expire, refresh_token_expire and last_activity. Raw tokens
-     * are inputs only: persist SHA-256 hashes, never recoverable bearer credentials. The caller must
-     * not rely on storage mutating this array. The user/client pair must match the previous token.
+     * @param array{
+     *     user_id: non-empty-string,
+     *     client_id: non-empty-string,
+     *     access_token: non-empty-string,
+     *     refresh_token: non-empty-string,
+     *     access_token_expire: non-negative-int,
+     *     refresh_token_expire: non-negative-int,
+     *     last_activity: non-negative-int,
+     *     ...<string, mixed>
+     * } &$token_record
+     * The replacement session record. The user and client must match the previous refresh token.
+     *
+     * - $token_record["user_id"] - the user identifier bound to the session.
+     *
+     * - $token_record["client_id"] - the client identifier bound to the session.
+     *
+     * - $token_record["access_token"] - the new opaque access identifier carried in the signed JWT.
+     *
+     * - $token_record["refresh_token"] - the new raw refresh token.
+     *
+     * - $token_record["access_token_expire"] - the access-token expiry as a Unix timestamp, later than last_activity.
+     *
+     * - $token_record["refresh_token_expire"] - the refresh-token expiry as a Unix timestamp, later than last_activity.
+     *
+     * - $token_record["last_activity"] - the initial session activity time as a Unix timestamp.
+     *
+     * Persist only SHA-256 hashes of the raw token inputs. Callers can pass a complete record and
+     * implementations may leave the array unchanged.
      *
      * @return void
      * Preserves the family ID and commits one replacement.
      *
      * @throws \OAuth2\MissingParametersException
-     * If a required lookup value is null or empty.
+     * If the previous token or a required identifier or replacement token is absent, null or empty.
      *
      * @throws \OAuth2\InvalidTokenException
-     * If a value is invalid, a token is unknown, or consumed-token reuse is detected.
+     * If a record field is invalid, the previous token is unknown or reused, or a replacement token
+     * conflicts with an existing credential.
      *
      * @throws \OAuth2\AuthSystemException
      * If storage cannot read, validate, lock or persist session state.

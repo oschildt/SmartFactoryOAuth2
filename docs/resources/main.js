@@ -2,22 +2,50 @@
 $(document).ready(function() {
     var $document = $(document);
 
-    // Autocomplete search
-    $.ui.autocomplete.prototype._renderItem = function (ul, item) {
-        var highlightPattern = new RegExp('(' + $.ui.autocomplete.escapeRegex(this.term) + ')', 'i');
-        var highligthed = item.label.replace(highlightPattern, "<b>$1</b>");
-        return $("<li></li>")
-            .data("item.autocomplete", item)
-            .append('<a>' + highligthed + '</a>')
-            .appendTo(ul);
-    };
+    $(".to_top").on("click keydown", function (event) {
+        if (event.type === "keydown" && event.key !== "Enter" && event.key !== " ") {
+            return;
+        }
 
-    $("#search input[name=q]").autocomplete({
-        source: ApiGen.elements,
+        event.preventDefault();
+
+        var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        window.scrollTo({ top: 0, behavior: reduceMotion ? "instant" : "smooth" });
+    });
+
+    // Autocomplete search
+    function searchNameStart(name, term) {
+        return name.startsWith("$") && !term.startsWith("$") ? 1 : 0;
+    }
+
+    var search = $("#search input[name=q]").autocomplete({
+        source: function (request, response) {
+            var term = request.term.trim().toLowerCase();
+
+            response(term === "" ? [] : ApiGen.elements.filter(function (item) {
+                return item.name.slice(searchNameStart(item.name, term)).toLowerCase().startsWith(term);
+            }));
+        },
         select: function (event, ui) {
             window.location.href = ui.item.file;
         }
-    });
+    }).autocomplete("instance");
+
+    if (search) {
+        search._renderItem = function (ul, item) {
+            var term = this.term.trim();
+            var start = item.labelPrefix.length + searchNameStart(item.name, term);
+            var end = start + term.length;
+            var label = $("<span>").html(item.label).text();
+            var link = $("<a>").text(label.slice(0, start))
+                .append($("<b>").text(label.slice(start, end)), document.createTextNode(label.slice(end)));
+
+            return $("<li></li>")
+                .data("item.autocomplete", item)
+                .append(link)
+                .appendTo(ul);
+        };
+    }
 
 
     // Select selected lines

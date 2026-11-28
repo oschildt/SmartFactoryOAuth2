@@ -336,49 +336,80 @@
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $credentials
+                <div class="param-name">$credentials</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
-                by value
-            </td>
-            <td>
-                <code class="php-type">array&lt;string, mixed&gt;</code>
-            </td>
-            <td>
+                <code class="php-type">array{
+    client_id: non-empty-string,
+    ...&lt;string, mixed&gt;
+}</code>
                 
-            </td>
-            <td class="description_column">
-                <p>Authenticator-specific credentials and a nonempty string client_id.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The credential map passed to the configured user authenticator.</p>
+<ul>
+<li>$credentials["client_id"] - the client or device identifier bound to the new session. It must be a nonempty
+UTF-8 string of at most 4096 bytes without ASCII control characters.</li>
+</ul>
+<p>Other keys and their value types depend on the user authenticator.</p></div>
+                </div>
+                
             </td>
         </tr>
         
         <tr>
             <td>
-                $response
+                <div class="param-name">$response</div>
+                <div class="param-pass-type">by reference</div>
             </td>
             <td>
-                by reference
-            </td>
-            <td>
-                <code class="php-type">array&lt;string, mixed&gt;</code>
-            </td>
-            <td>
+                <code class="php-type">array&lt;array-key, mixed&gt;</code>
                 
-            </td>
-            <td class="description_column">
-                <p>Receives user_id, client_id, access_token (JWT), jwt_access_token (alias), token_type,
-expires_in, access_token_expire, refresh_token and refresh_token_expire. Remains unchanged
-on failure.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>An output array whose contents are replaced after the session is committed. On failure, the
+array retains its original contents. The committed response contains these keys.</p>
+<ul>
+<li>
+<p>$response["user_id"] - the authenticated user identifier as a string.</p>
+</li>
+<li>
+<p>$response["client_id"] - the client identifier as a string.</p>
+</li>
+<li>
+<p>$response["access_token"] - the compact signed access JWT.</p>
+</li>
+<li>
+<p>$response["jwt_access_token"] - an alias for access_token.</p>
+</li>
+<li>
+<p>$response["token_type"] - the string "Bearer".</p>
+</li>
+<li>
+<p>$response["expires_in"] - the access-token lifetime as an integer number of seconds.</p>
+</li>
+<li>
+<p>$response["access_token_expire"] - the integer Unix timestamp when the access token expires.</p>
+</li>
+<li>
+<p>$response["refresh_token"] - the opaque refresh-token string.</p>
+</li>
+<li>
+<p>$response["refresh_token_expire"] - the integer Unix timestamp when the refresh token expires.</p>
+</li>
+</ul></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -442,7 +473,7 @@ on failure.</p>
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-OAuth2.Interfaces.IOAuthManager.php.html#72'>OAuth2/Interfaces/IOAuthManager.php</a>
+  <a href='source-OAuth2.Interfaces.IOAuthManager.php.html#153'>OAuth2/Interfaces/IOAuthManager.php</a>
   </div>
   
 
@@ -487,37 +518,107 @@ on failure.</p>
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $parameters
+                <div class="param-name">$parameters</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
-                by value
-            </td>
-            <td>
-                <code class="php-type">array&lt;string, mixed&gt;</code>
-            </td>
-            <td>
+                <code class="php-type">array{
+    encryption_algorithm: (&#039;HS256&#039; | &#039;HS384&#039; | &#039;HS512&#039; | &#039;RS256&#039; | &#039;RS384&#039; | &#039;RS512&#039;),
+    secret_key?: (string | null),
+    public_key?: (non-empty-string | null),
+    private_key?: (non-empty-string | null),
+    pass_phrase?: (string | null),
+    access_token_ttl_minutes?: (int&lt;1, 525600&gt; | numeric-string),
+    refresh_token_ttl_days?: (int&lt;1, 3650&gt; | numeric-string),
+    token_storage?: (<a href="interface-OAuth2.Interfaces.ITokenStorage.html">ITokenStorage</a> | null),
+    user_authenticator?: (<a href="interface-OAuth2.Interfaces.IUserAuthenticator.html">IUserAuthenticator</a> | null),
+    issuer?: (non-empty-string | null),
+    audience?: (non-empty-string | non-empty-list&lt;non-empty-string&gt; | null),
+    key_id?: (non-empty-string | null),
+    verification_keys?: array&lt;
+        array-key,
+        array{
+            encryption_algorithm: (&#039;HS256&#039; | &#039;HS384&#039; | &#039;HS512&#039; | &#039;RS256&#039; | &#039;RS384&#039; | &#039;RS512&#039;),
+            secret_key?: (string | null),
+            public_key?: (non-empty-string | null)
+        }
+    &gt;
+}</code>
                 
-            </td>
-            <td class="description_column">
-                <p>Supported keys are encryption_algorithm (HS256/384/512 or RS256/384/512), secret_key (raw HMAC
-bytes), public_key/private_key (local PEM paths), pass_phrase (private-key password),
-access_token_ttl_minutes (integer or decimal integer string, 1..525600, default 10),
-refresh_token_ttl_days (same format, 1..3650, default 14), token_storage (ITokenStorage),
-user_authenticator (IUserAuthenticator), issuer (nonempty string), audience (string or nonempty
-list of strings), key_id (nonempty string), and verification_keys (map of IDs to
-encryption_algorithm and secret_key or public_key). Collaborators are optional for offline
-verification; RSA verification needs no private key. Issuer and audience restrictions are
-enforced when configured; production callers should configure both.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>Settings for token signing, verification and session management. Identifiers are nonempty
+UTF-8 strings of at most 4096 bytes without ASCII control characters.</p>
+<ul>
+<li>
+<p>$parameters["encryption_algorithm"] - the JWT algorithm. HS256, HS384 and HS512 use HMAC. RS256,
+RS384 and RS512 use RSA with keys of at least 2048 bits.</p>
+</li>
+<li>
+<p>$parameters["secret_key"] - raw HMAC key bytes, required for HS256, HS384 and HS512.
+The minimum lengths are 32, 48 and 64 bytes, respectively.</p>
+</li>
+<li>
+<p>$parameters["public_key"] - a readable local PEM file for the RSA verification key. Required if no private
+key is supplied. When supplied with a private key, both must belong to the same pair.</p>
+</li>
+<li>
+<p>$parameters["private_key"] - a readable local PEM file for the RSA signing key. Required for RSA token
+issuance. Its public key is derived automatically when public_key is omitted.</p>
+</li>
+<li>
+<p>$parameters["pass_phrase"] - the password for loading the RSA private key. Omission or null uses an empty string.</p>
+</li>
+<li>
+<p>$parameters["access_token_ttl_minutes"] - the access-token lifetime in minutes, from 1 to 525600. Defaults to 10.
+Accepts an integer or a string of 1 to 10 decimal digits.</p>
+</li>
+<li>
+<p>$parameters["refresh_token_ttl_days"] - the refresh-token lifetime in days, from 1 to 3650. Defaults to 14.
+Accepts an integer or a string of 1 to 10 decimal digits.</p>
+</li>
+<li>
+<p>$parameters["token_storage"] - the session store used for issuance, refresh, revocation and server-side
+verification. Omission or null allows signature and claim verification offline.</p>
+</li>
+<li>
+<p>$parameters["user_authenticator"] - the credential validator used by authenticateUser(). Omission or null
+leaves offline verification available.</p>
+</li>
+<li>
+<p>$parameters["issuer"] - the issuer identifier included in issued tokens and required in verified tokens.
+Omission or null disables issuer matching.</p>
+</li>
+<li>
+<p>$parameters["audience"] - one audience identifier or a nonempty list of audience identifiers. Issued tokens
+include the list with duplicates removed. Verified tokens must match at least one configured audience.
+Omission or null disables audience matching.</p>
+</li>
+<li>
+<p>$parameters["key_id"] - the identifier of the active key, emitted as the JWT kid header and used to select the
+verification key. It must be distinct from the IDs in verification_keys. Defaults to null.</p>
+</li>
+<li>
+<p>$parameters["verification_keys"] - additional verification keys indexed by identifier. Integer map keys are treated
+as strings. Defaults to an empty map. Each entry supports these settings.</p>
+<ul>
+<li>encryption_algorithm - the required algorithm for this key.</li>
+<li>secret_key - the raw key bytes required for an HMAC entry, with the same minimum lengths as the active key.</li>
+<li>public_key - the readable local RSA public-key PEM file required for an RSA entry.</li>
+</ul>
+</li>
+</ul>
+<p>Configure both issuer and audience restrictions for production use.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -540,9 +641,9 @@ enforced when configured; production callers should configure both.</p>
   
   <code class="php-type"><a href="class-OAuth2.AuthSystemException.html">\OAuth2\AuthSystemException</a></code><br>
   
-  <div class="item_description"><p>If an unknown or invalid parameter is supplied, a key cannot be loaded, its type or strength is
-invalid, its public and private parts do not match, or the same key is assigned to
-different algorithms.</p></div>
+  <div class="item_description"><p>If a setting is unknown or invalid, a key cannot be loaded, a key has the wrong type or
+strength, RSA keys do not form a pair, the active key ID is duplicated, or one key is
+assigned to more than one algorithm.</p></div>
   
   
   </div>
@@ -563,7 +664,7 @@ different algorithms.</p></div>
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-OAuth2.Interfaces.IOAuthManager.php.html#39'>OAuth2/Interfaces/IOAuthManager.php</a>
+  <a href='source-OAuth2.Interfaces.IOAuthManager.php.html#95'>OAuth2/Interfaces/IOAuthManager.php</a>
   </div>
   
 
@@ -603,65 +704,59 @@ different algorithms.</p></div>
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $user_id
-            </td>
-            <td>
-                by value
+                <div class="param-name">$user_id</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">?string</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The user owning the sessions.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The user owning the sessions.</p></div>
+                </div>
+                
             </td>
         </tr>
         
         <tr>
             <td>
-                $client_id
-            </td>
-            <td>
-                by value
+                <div class="param-name">$client_id</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">?string</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The client used to authorize the operation.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The client used to authorize the operation.</p></div>
+                </div>
+                
             </td>
         </tr>
         
         <tr>
             <td>
-                $refresh_token
-            </td>
-            <td>
-                by value
+                <div class="param-name">$refresh_token</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">?string</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>A current refresh token bound to this exact user/client pair.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>A current refresh token bound to this exact user/client pair.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -725,7 +820,7 @@ different algorithms.</p></div>
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-OAuth2.Interfaces.IOAuthManager.php.html#243'>OAuth2/Interfaces/IOAuthManager.php</a>
+  <a href='source-OAuth2.Interfaces.IOAuthManager.php.html#326'>OAuth2/Interfaces/IOAuthManager.php</a>
   </div>
   
 
@@ -765,29 +860,25 @@ different algorithms.</p></div>
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $jwt_access_token
-            </td>
-            <td>
-                by value
+                <div class="param-name">$jwt_access_token</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">?string</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The signed token whose opaque access ID identifies the session.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The signed token whose opaque access ID identifies the session.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -846,7 +937,7 @@ different algorithms.</p></div>
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-OAuth2.Interfaces.IOAuthManager.php.html#268'>OAuth2/Interfaces/IOAuthManager.php</a>
+  <a href='source-OAuth2.Interfaces.IOAuthManager.php.html#351'>OAuth2/Interfaces/IOAuthManager.php</a>
   </div>
   
 
@@ -886,29 +977,25 @@ different algorithms.</p></div>
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $refresh_token
-            </td>
-            <td>
-                by value
+                <div class="param-name">$refresh_token</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">?string</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The nonempty refresh token identifying the family; it need not be unexpired.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The nonempty refresh token identifying the family; it need not be unexpired.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -967,7 +1054,7 @@ different algorithms.</p></div>
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-OAuth2.Interfaces.IOAuthManager.php.html#293'>OAuth2/Interfaces/IOAuthManager.php</a>
+  <a href='source-OAuth2.Interfaces.IOAuthManager.php.html#376'>OAuth2/Interfaces/IOAuthManager.php</a>
   </div>
   
 
@@ -1007,65 +1094,59 @@ different algorithms.</p></div>
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $user_id
-            </td>
-            <td>
-                by value
+                <div class="param-name">$user_id</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">?string</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The user owning the sessions.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The user owning the sessions.</p></div>
+                </div>
+                
             </td>
         </tr>
         
         <tr>
             <td>
-                $client_id
-            </td>
-            <td>
-                by value
+                <div class="param-name">$client_id</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">?string</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The client used to authorize the operation.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The client used to authorize the operation.</p></div>
+                </div>
+                
             </td>
         </tr>
         
         <tr>
             <td>
-                $refresh_token
-            </td>
-            <td>
-                by value
+                <div class="param-name">$refresh_token</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">?string</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>A current refresh token bound to this exact user/client pair.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>A current refresh token bound to this exact user/client pair.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -1129,7 +1210,7 @@ different algorithms.</p></div>
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-OAuth2.Interfaces.IOAuthManager.php.html#209'>OAuth2/Interfaces/IOAuthManager.php</a>
+  <a href='source-OAuth2.Interfaces.IOAuthManager.php.html#292'>OAuth2/Interfaces/IOAuthManager.php</a>
   </div>
   
 
@@ -1169,83 +1250,78 @@ different algorithms.</p></div>
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $refresh_token
-            </td>
-            <td>
-                by value
+                <div class="param-name">$refresh_token</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">?string</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The current refresh token.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The current refresh token.</p></div>
+                </div>
+                
             </td>
         </tr>
         
         <tr>
             <td>
-                $user_id
-            </td>
-            <td>
-                by value
+                <div class="param-name">$user_id</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">?string</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The user identifier bound to the token.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The user identifier bound to the token.</p></div>
+                </div>
+                
             </td>
         </tr>
         
         <tr>
             <td>
-                $client_id
-            </td>
-            <td>
-                by value
+                <div class="param-name">$client_id</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">?string</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The client identifier bound to the token.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The client identifier bound to the token.</p></div>
+                </div>
+                
             </td>
         </tr>
         
         <tr>
             <td>
-                $response
+                <div class="param-name">$response</div>
+                <div class="param-pass-type">by reference</div>
             </td>
             <td>
-                by reference
-            </td>
-            <td>
-                <code class="php-type">array&lt;string, mixed&gt;</code>
-            </td>
-            <td>
+                <code class="php-type">array&lt;array-key, mixed&gt;</code>
                 
-            </td>
-            <td class="description_column">
-                <p>Receives the committed response and remains unchanged on failure.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>An output array whose contents are replaced after the session is committed.
+It receives the same fields documented by IOAuthManager::authenticateUser(). On failure, the
+array retains its original contents.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -1309,7 +1385,7 @@ different algorithms.</p></div>
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-OAuth2.Interfaces.IOAuthManager.php.html#109'>OAuth2/Interfaces/IOAuthManager.php</a>
+  <a href='source-OAuth2.Interfaces.IOAuthManager.php.html#192'>OAuth2/Interfaces/IOAuthManager.php</a>
   </div>
   
 
@@ -1349,48 +1425,48 @@ different algorithms.</p></div>
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $jwt_access_token
-            </td>
-            <td>
-                by value
+                <div class="param-name">$jwt_access_token</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">?string</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The signed access JWT.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The signed access JWT.</p></div>
+                </div>
+                
             </td>
         </tr>
         
         <tr>
             <td>
-                $check_on_server
-            </td>
-            <td>
-                by value
+                <div class="param-name">$check_on_server</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">bool</code>
-            </td>
-            <td>
-                true
-            </td>
-            <td class="description_column">
-                <p>Whether to enforce server-side revocation. Offline verification cannot observe logout or
-refresh-token reuse immediately.</p>
+                
+                <div class="param-detail">
+                    <strong>Default value</strong>
+                    <code class="php-type">true</code>
+                </div>
+                
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>Whether to enforce server-side revocation. Offline verification cannot observe logout or
+refresh-token reuse immediately.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -1454,7 +1530,7 @@ refresh-token reuse immediately.</p>
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-OAuth2.Interfaces.IOAuthManager.php.html#141'>OAuth2/Interfaces/IOAuthManager.php</a>
+  <a href='source-OAuth2.Interfaces.IOAuthManager.php.html#224'>OAuth2/Interfaces/IOAuthManager.php</a>
   </div>
   
 
@@ -1494,65 +1570,59 @@ refresh-token reuse immediately.</p>
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $refresh_token
-            </td>
-            <td>
-                by value
+                <div class="param-name">$refresh_token</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">?string</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The current refresh token.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The current refresh token.</p></div>
+                </div>
+                
             </td>
         </tr>
         
         <tr>
             <td>
-                $user_id
-            </td>
-            <td>
-                by value
+                <div class="param-name">$user_id</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">?string</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The user identifier bound to it.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The user identifier bound to it.</p></div>
+                </div>
+                
             </td>
         </tr>
         
         <tr>
             <td>
-                $client_id
-            </td>
-            <td>
-                by value
+                <div class="param-name">$client_id</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">?string</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The client identifier bound to it.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The client identifier bound to it.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -1616,15 +1686,17 @@ refresh-token reuse immediately.</p>
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-OAuth2.Interfaces.IOAuthManager.php.html#175'>OAuth2/Interfaces/IOAuthManager.php</a>
+  <a href='source-OAuth2.Interfaces.IOAuthManager.php.html#258'>OAuth2/Interfaces/IOAuthManager.php</a>
   </div>
                     
                     <div id="footer">
-                        Generated on 2026-11-23 01:21 with <a href="https://github.com/oschildt/PhpDoxy" target="_blank">PhpDoxy</a>
+                        Generated on 2026-11-28 18:22 with <a href="https://github.com/oschildt/PhpDoxy" target="_blank">PhpDoxy</a>
                     </div>                    
                 </div>
             </div>
         </div>
+
+        <div class="to_top" role="button" tabindex="0" aria-label="Back to top"></div>
 
         <script src="resources/jquery-3.2.1.min.js"></script>
         <script src="resources/jquery-ui-1.12.1.min.js"></script>

@@ -15,24 +15,80 @@ interface IOAuthManager extends IInitable
      * Configures signing, verification, lifetimes and optional collaborators.
      * Each call replaces all settings. Failed initialization preserves the previous configuration.
      *
-     * @param array<string, mixed> $parameters
-     * Supported keys are encryption_algorithm (HS256/384/512 or RS256/384/512), secret_key (raw HMAC
-     * bytes), public_key/private_key (local PEM paths), pass_phrase (private-key password),
-     * access_token_ttl_minutes (integer or decimal integer string, 1..525600, default 10),
-     * refresh_token_ttl_days (same format, 1..3650, default 14), token_storage (ITokenStorage),
-     * user_authenticator (IUserAuthenticator), issuer (nonempty string), audience (string or nonempty
-     * list of strings), key_id (nonempty string), and verification_keys (map of IDs to
-     * encryption_algorithm and secret_key or public_key). Collaborators are optional for offline
-     * verification; RSA verification needs no private key. Issuer and audience restrictions are
-     * enforced when configured; production callers should configure both.
+     * @param array{
+     *     encryption_algorithm: 'HS256'|'HS384'|'HS512'|'RS256'|'RS384'|'RS512',
+     *     secret_key?: string|null,
+     *     public_key?: non-empty-string|null,
+     *     private_key?: non-empty-string|null,
+     *     pass_phrase?: string|null,
+     *     access_token_ttl_minutes?: int<1, 525600>|numeric-string,
+     *     refresh_token_ttl_days?: int<1, 3650>|numeric-string,
+     *     token_storage?: ITokenStorage|null,
+     *     user_authenticator?: IUserAuthenticator|null,
+     *     issuer?: non-empty-string|null,
+     *     audience?: non-empty-string|non-empty-list<non-empty-string>|null,
+     *     key_id?: non-empty-string|null,
+     *     verification_keys?: array<array-key, array{
+     *         encryption_algorithm: 'HS256'|'HS384'|'HS512'|'RS256'|'RS384'|'RS512',
+     *         secret_key?: string|null,
+     *         public_key?: non-empty-string|null,
+     *     }>
+     * } $parameters
+     * Settings for token signing, verification and session management. Identifiers are nonempty
+     * UTF-8 strings of at most 4096 bytes without ASCII control characters.
+     *
+     * - $parameters["encryption_algorithm"] - the JWT algorithm. HS256, HS384 and HS512 use HMAC. RS256,
+     *   RS384 and RS512 use RSA with keys of at least 2048 bits.
+     *
+     * - $parameters["secret_key"] - raw HMAC key bytes, required for HS256, HS384 and HS512.
+     *   The minimum lengths are 32, 48 and 64 bytes, respectively.
+     *
+     * - $parameters["public_key"] - a readable local PEM file for the RSA verification key. Required if no private
+     *   key is supplied. When supplied with a private key, both must belong to the same pair.
+     *
+     * - $parameters["private_key"] - a readable local PEM file for the RSA signing key. Required for RSA token
+     *   issuance. Its public key is derived automatically when public_key is omitted.
+     *
+     * - $parameters["pass_phrase"] - the password for loading the RSA private key. Omission or null uses an empty string.
+     *
+     * - $parameters["access_token_ttl_minutes"] - the access-token lifetime in minutes, from 1 to 525600. Defaults to 10.
+     *   Accepts an integer or a string of 1 to 10 decimal digits.
+     *
+     * - $parameters["refresh_token_ttl_days"] - the refresh-token lifetime in days, from 1 to 3650. Defaults to 14.
+     *   Accepts an integer or a string of 1 to 10 decimal digits.
+     *
+     * - $parameters["token_storage"] - the session store used for issuance, refresh, revocation and server-side
+     *   verification. Omission or null allows signature and claim verification offline.
+     *
+     * - $parameters["user_authenticator"] - the credential validator used by authenticateUser(). Omission or null
+     *   leaves offline verification available.
+     *
+     * - $parameters["issuer"] - the issuer identifier included in issued tokens and required in verified tokens.
+     *   Omission or null disables issuer matching.
+     *
+     * - $parameters["audience"] - one audience identifier or a nonempty list of audience identifiers. Issued tokens
+     *   include the list with duplicates removed. Verified tokens must match at least one configured audience.
+     *   Omission or null disables audience matching.
+     *
+     * - $parameters["key_id"] - the identifier of the active key, emitted as the JWT kid header and used to select the
+     *   verification key. It must be distinct from the IDs in verification_keys. Defaults to null.
+     *
+     * - $parameters["verification_keys"] - additional verification keys indexed by identifier. Integer map keys are treated
+     *   as strings. Defaults to an empty map. Each entry supports these settings.
+     *
+     *   - encryption_algorithm - the required algorithm for this key.
+     *   - secret_key - the raw key bytes required for an HMAC entry, with the same minimum lengths as the active key.
+     *   - public_key - the readable local RSA public-key PEM file required for an RSA entry.
+     *
+     * Configure both issuer and audience restrictions for production use.
      *
      * @return void
      * Publishes validated settings and parsed keys together.
      *
      * @throws \OAuth2\AuthSystemException
-     * If an unknown or invalid parameter is supplied, a key cannot be loaded, its type or strength is
-     * invalid, its public and private parts do not match, or the same key is assigned to
-     * different algorithms.
+     * If a setting is unknown or invalid, a key cannot be loaded, a key has the wrong type or
+     * strength, RSA keys do not form a pair, the active key ID is duplicated, or one key is
+     * assigned to more than one algorithm.
      *
      * @author Oleg Schildt
      */
@@ -41,13 +97,38 @@ interface IOAuthManager extends IInitable
     /**
      * Authenticates credentials and creates a new session for the supplied client.
      *
-     * @param array<string, mixed> $credentials
-     * Authenticator-specific credentials and a nonempty string client_id.
+     * @param array{
+     *     client_id: non-empty-string,
+     *     ...<string, mixed>
+     * } $credentials
+     * The credential map passed to the configured user authenticator.
      *
-     * @param array<string, mixed> &$response
-     * Receives user_id, client_id, access_token (JWT), jwt_access_token (alias), token_type,
-     * expires_in, access_token_expire, refresh_token and refresh_token_expire. Remains unchanged
-     * on failure.
+     * - $credentials["client_id"] - the client or device identifier bound to the new session. It must be a nonempty
+     *   UTF-8 string of at most 4096 bytes without ASCII control characters.
+     *
+     * Other keys and their value types depend on the user authenticator.
+     *
+     * @param array<array-key, mixed> &$response
+     * An output array whose contents are replaced after the session is committed. On failure, the
+     * array retains its original contents. The committed response contains these keys.
+     *
+     * - $response["user_id"] - the authenticated user identifier as a string.
+     *
+     * - $response["client_id"] - the client identifier as a string.
+     *
+     * - $response["access_token"] - the compact signed access JWT.
+     *
+     * - $response["jwt_access_token"] - an alias for access_token.
+     *
+     * - $response["token_type"] - the string "Bearer".
+     *
+     * - $response["expires_in"] - the access-token lifetime as an integer number of seconds.
+     *
+     * - $response["access_token_expire"] - the integer Unix timestamp when the access token expires.
+     *
+     * - $response["refresh_token"] - the opaque refresh-token string.
+     *
+     * - $response["refresh_token_expire"] - the integer Unix timestamp when the refresh token expires.
      *
      * @return void
      * Publishes tokens only after authentication and successful persistence.
@@ -83,8 +164,10 @@ interface IOAuthManager extends IInitable
      * @param ?string $client_id
      * The client identifier bound to the token.
      *
-     * @param array<string, mixed> &$response
-     * Receives the committed response and remains unchanged on failure.
+     * @param array<array-key, mixed> &$response
+     * An output array whose contents are replaced after the session is committed.
+     * It receives the same fields documented by IOAuthManager::authenticateUser(). On failure, the
+     * array retains its original contents.
      *
      * @return void
      * Rotates the token once. Reuse revokes its matching active token family.

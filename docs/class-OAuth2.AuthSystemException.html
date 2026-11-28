@@ -219,121 +219,137 @@
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $message
-            </td>
-            <td>
-                by value
+                <div class="param-name">$message</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">string</code>
-            </td>
-            <td>
+                
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The public error message or localization identifier.</p></div>
+                </div>
                 
             </td>
-            <td class="description_column">
-                <p>The public error message or localization identifier.</p>
-            </td>
         </tr>
         
         <tr>
             <td>
-                $error_code
-            </td>
-            <td>
-                by value
+                <div class="param-name">$error_code</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">string</code>
-            </td>
-            <td>
-                SmartException::ERR_CODE_SYSTEM_ERROR
-            </td>
-            <td class="description_column">
-                <p>The stable string code, independent of localized text.</p>
+                
+                <div class="param-detail">
+                    <strong>Default value</strong>
+                    <code class="php-type">SmartException::ERR_CODE_SYSTEM_ERROR</code>
+                </div>
+                
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The stable string code, independent of localized text.</p></div>
+                </div>
+                
             </td>
         </tr>
         
         <tr>
             <td>
-                $error_element
-            </td>
-            <td>
-                by value
+                <div class="param-name">$error_element</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">string</code>
-            </td>
-            <td>
-                &quot;&quot;
-            </td>
-            <td class="description_column">
-                <p>The related request field, or an empty string.</p>
+                
+                <div class="param-detail">
+                    <strong>Default value</strong>
+                    <code class="php-type">&quot;&quot;</code>
+                </div>
+                
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The related request field, or an empty string.</p></div>
+                </div>
+                
             </td>
         </tr>
         
         <tr>
             <td>
-                $error_details
-            </td>
-            <td>
-                by value
+                <div class="param-name">$error_details</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">array&lt;array-key, mixed&gt;</code>
-            </td>
-            <td>
-                []
-            </td>
-            <td class="description_column">
-                <p>Structured localization parameters; keys, types and nested values are preserved.
+                
+                <div class="param-detail">
+                    <strong>Default value</strong>
+                    <code class="php-type">[]</code>
+                </div>
+                
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>Structured localization parameters; keys, types and nested values are preserved.
 A server may return a message identifier and these details so the client can
-translate the message and substitute its variable parameters.</p>
+translate the message and substitute its variable parameters.</p></div>
+                </div>
+                
             </td>
         </tr>
         
         <tr>
             <td>
-                $technical_info
-            </td>
-            <td>
-                by value
+                <div class="param-name">$technical_info</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">string</code>
-            </td>
-            <td>
-                &quot;&quot;
-            </td>
-            <td class="description_column">
-                <p>Internal diagnostics intended only for debugging or server-side logs.</p>
+                
+                <div class="param-detail">
+                    <strong>Default value</strong>
+                    <code class="php-type">&quot;&quot;</code>
+                </div>
+                
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>Internal diagnostics intended only for debugging or server-side logs.</p></div>
+                </div>
+                
             </td>
         </tr>
         
         <tr>
             <td>
-                $previous
-            </td>
-            <td>
-                by value
+                <div class="param-name">$previous</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">?\Throwable</code>
-            </td>
-            <td>
-                null
-            </td>
-            <td class="description_column">
-                <p>The original exception or error, or null when no underlying cause exists.</p>
+                
+                <div class="param-detail">
+                    <strong>Default value</strong>
+                    <code class="php-type">null</code>
+                </div>
+                
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The original exception or error, or null when no underlying cause exists.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -365,11 +381,13 @@ translate the message and substitute its variable parameters.</p>
   </div>
                     
                     <div id="footer">
-                        Generated on 2026-11-23 01:21 with <a href="https://github.com/oschildt/PhpDoxy" target="_blank">PhpDoxy</a>
+                        Generated on 2026-11-28 18:22 with <a href="https://github.com/oschildt/PhpDoxy" target="_blank">PhpDoxy</a>
                     </div>                    
                 </div>
             </div>
         </div>
+
+        <div class="to_top" role="button" tabindex="0" aria-label="Back to top"></div>
 
         <script src="resources/jquery-3.2.1.min.js"></script>
         <script src="resources/jquery-ui-1.12.1.min.js"></script>

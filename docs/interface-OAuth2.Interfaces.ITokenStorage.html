@@ -318,48 +318,43 @@ and revokes only their matching family.</p>
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $key
-            </td>
-            <td>
-                by value
+                <div class="param-name">$key</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">string</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>One of user_id, client_id, access_token or refresh_token. The client_id key is global and
-requires administrative authorization.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>One of user_id, client_id, access_token or refresh_token. The client_id key is global and
+requires administrative authorization.</p></div>
+                </div>
+                
             </td>
         </tr>
         
         <tr>
             <td>
-                $value
-            </td>
-            <td>
-                by value
+                <div class="param-name">$value</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">?string</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The nonempty exact identifier or raw token to hash and compare.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The nonempty exact identifier or raw token to hash and compare.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -413,7 +408,7 @@ requires administrative authorization.</p>
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-OAuth2.Interfaces.ITokenStorage.php.html#172'>OAuth2/Interfaces/ITokenStorage.php</a>
+  <a href='source-OAuth2.Interfaces.ITokenStorage.php.html#235'>OAuth2/Interfaces/ITokenStorage.php</a>
   </div>
   
 
@@ -459,31 +454,48 @@ bearer tokens.</p>
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $token_record
+                <div class="param-name">$token_record</div>
+                <div class="param-pass-type">by reference</div>
             </td>
             <td>
-                by reference
-            </td>
-            <td>
-                <code class="php-type">array&lt;string, mixed&gt;</code>
-            </td>
-            <td>
+                <code class="php-type">array{
+    user_id: non-empty-string,
+    client_id: non-empty-string,
+    access_token?: non-empty-string,
+    refresh_token?: non-empty-string,
+    ...&lt;string, mixed&gt;
+}</code>
                 
-            </td>
-            <td class="description_column">
-                <p>Input: user_id, client_id and exactly one of access_token or refresh_token. Output: the matching
-record with expiry, last_activity, family_id and token hashes; only the supplied raw lookup
-token may remain in the array.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>Lookup input. Provide exactly one of access_token or refresh_token.</p>
+<ul>
+<li>
+<p>$token_record["user_id"] - the user identifier bound to the session.</p>
+</li>
+<li>
+<p>$token_record["client_id"] - the client identifier bound to the session.</p>
+</li>
+<li>
+<p>$token_record["access_token"] - the raw access identifier to look up when searching by access token.</p>
+</li>
+<li>
+<p>$token_record["refresh_token"] - the raw refresh token to look up when searching by refresh token.</p>
+</li>
+</ul>
+<p>On success, the array contains the matching user_id, client_id, family_id, access_token_hash,
+refresh_token_hash, access_token_expire, refresh_token_expire and last_activity. Hashes are
+SHA-256 and timestamps are integer Unix seconds. The array may retain the supplied raw lookup token.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -537,7 +549,7 @@ token may remain in the array.</p>
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-OAuth2.Interfaces.ITokenStorage.php.html#40'>OAuth2/Interfaces/ITokenStorage.php</a>
+  <a href='source-OAuth2.Interfaces.ITokenStorage.php.html#56'>OAuth2/Interfaces/ITokenStorage.php</a>
   </div>
   
 
@@ -583,83 +595,81 @@ always include user_id in its deletion predicate.</p>
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $refresh_token
-            </td>
-            <td>
-                by value
+                <div class="param-name">$refresh_token</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">?string</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The current token authorizing revocation.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The current token authorizing revocation.</p></div>
+                </div>
+                
             </td>
         </tr>
         
         <tr>
             <td>
-                $user_id
-            </td>
-            <td>
-                by value
+                <div class="param-name">$user_id</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">?string</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The user owning the token and sessions.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The user owning the token and sessions.</p></div>
+                </div>
+                
             </td>
         </tr>
         
         <tr>
             <td>
-                $client_id
-            </td>
-            <td>
-                by value
+                <div class="param-name">$client_id</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">?string</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The client bound to the authorizing token.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The client bound to the authorizing token.</p></div>
+                </div>
+                
             </td>
         </tr>
         
         <tr>
             <td>
-                $all_user_sessions
-            </td>
-            <td>
-                by value
+                <div class="param-name">$all_user_sessions</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">bool</code>
-            </td>
-            <td>
-                false
-            </td>
-            <td class="description_column">
-                <p>Whether to delete every session of this user instead of only this user/client pair.</p>
+                
+                <div class="param-detail">
+                    <strong>Default value</strong>
+                    <code class="php-type">false</code>
+                </div>
+                
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>Whether to delete every session of this user instead of only this user/client pair.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -718,7 +728,7 @@ always include user_id in its deletion predicate.</p>
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-OAuth2.Interfaces.ITokenStorage.php.html#138'>OAuth2/Interfaces/ITokenStorage.php</a>
+  <a href='source-OAuth2.Interfaces.ITokenStorage.php.html#201'>OAuth2/Interfaces/ITokenStorage.php</a>
   </div>
   
 
@@ -766,50 +776,76 @@ with an unconditional save.</p>
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $refresh_token
-            </td>
-            <td>
-                by value
+                <div class="param-name">$refresh_token</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">?string</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The previous refresh token to consume exactly once.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The previous refresh token to consume exactly once.</p></div>
+                </div>
+                
             </td>
         </tr>
         
         <tr>
             <td>
-                $token_record
+                <div class="param-name">$token_record</div>
+                <div class="param-pass-type">by reference</div>
             </td>
             <td>
-                by reference
-            </td>
-            <td>
-                <code class="php-type">array&lt;string, mixed&gt;</code>
-            </td>
-            <td>
+                <code class="php-type">array{
+    user_id: non-empty-string,
+    client_id: non-empty-string,
+    access_token: non-empty-string,
+    refresh_token: non-empty-string,
+    access_token_expire: non-negative-int,
+    refresh_token_expire: non-negative-int,
+    last_activity: non-negative-int,
+    ...&lt;string, mixed&gt;
+}</code>
                 
-            </td>
-            <td class="description_column">
-                <p>A record containing nonempty string user_id, client_id, access_token and refresh_token, and
-integer Unix timestamps access_token_expire, refresh_token_expire and last_activity. Raw tokens
-are inputs only: persist SHA-256 hashes, never recoverable bearer credentials. The caller must
-not rely on storage mutating this array. The user/client pair must match the previous token.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The replacement session record. The user and client must match the previous refresh token.</p>
+<ul>
+<li>
+<p>$token_record["user_id"] - the user identifier bound to the session.</p>
+</li>
+<li>
+<p>$token_record["client_id"] - the client identifier bound to the session.</p>
+</li>
+<li>
+<p>$token_record["access_token"] - the new opaque access identifier carried in the signed JWT.</p>
+</li>
+<li>
+<p>$token_record["refresh_token"] - the new raw refresh token.</p>
+</li>
+<li>
+<p>$token_record["access_token_expire"] - the access-token expiry as a Unix timestamp, later than last_activity.</p>
+</li>
+<li>
+<p>$token_record["refresh_token_expire"] - the refresh-token expiry as a Unix timestamp, later than last_activity.</p>
+</li>
+<li>
+<p>$token_record["last_activity"] - the initial session activity time as a Unix timestamp.</p>
+</li>
+</ul>
+<p>Persist only SHA-256 hashes of the raw token inputs. Callers can pass a complete record and
+implementations may leave the array unchanged.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -832,12 +868,13 @@ not rely on storage mutating this array. The user/client pair must match the pre
   
   <code class="php-type"><a href="class-OAuth2.MissingParametersException.html">\OAuth2\MissingParametersException</a></code><br>
   
-  <div class="item_description"><p>If a required lookup value is null or empty.</p></div>
+  <div class="item_description"><p>If the previous token or a required identifier or replacement token is absent, null or empty.</p></div>
   
   
   <code class="php-type"><a href="class-OAuth2.InvalidTokenException.html">\OAuth2\InvalidTokenException</a></code><br>
   
-  <div class="item_description"><p>If a value is invalid, a token is unknown, or consumed-token reuse is detected.</p></div>
+  <div class="item_description"><p>If a record field is invalid, the previous token is unknown or reused, or a replacement token
+conflicts with an existing credential.</p></div>
   
   
   <code class="php-type"><a href="class-OAuth2.AuthSystemException.html">\OAuth2\AuthSystemException</a></code><br>
@@ -868,7 +905,7 @@ not rely on storage mutating this array. The user/client pair must match the pre
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-OAuth2.Interfaces.ITokenStorage.php.html#102'>OAuth2/Interfaces/ITokenStorage.php</a>
+  <a href='source-OAuth2.Interfaces.ITokenStorage.php.html#165'>OAuth2/Interfaces/ITokenStorage.php</a>
   </div>
   
 
@@ -914,32 +951,59 @@ an older family cannot revoke the newly authenticated session.</p>
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $token_record
+                <div class="param-name">$token_record</div>
+                <div class="param-pass-type">by reference</div>
             </td>
             <td>
-                by reference
-            </td>
-            <td>
-                <code class="php-type">array&lt;string, mixed&gt;</code>
-            </td>
-            <td>
+                <code class="php-type">array{
+    user_id: non-empty-string,
+    client_id: non-empty-string,
+    access_token: non-empty-string,
+    refresh_token: non-empty-string,
+    access_token_expire: non-negative-int,
+    refresh_token_expire: non-negative-int,
+    last_activity: non-negative-int,
+    ...&lt;string, mixed&gt;
+}</code>
                 
-            </td>
-            <td class="description_column">
-                <p>A record containing nonempty string user_id, client_id, access_token and refresh_token, and
-integer Unix timestamps access_token_expire, refresh_token_expire and last_activity. Raw tokens
-are inputs only: persist SHA-256 hashes, never recoverable bearer credentials. The caller must
-not rely on storage mutating this array.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The new session record to persist.</p>
+<ul>
+<li>
+<p>$token_record["user_id"] - the user identifier bound to the session.</p>
+</li>
+<li>
+<p>$token_record["client_id"] - the client identifier bound to the session.</p>
+</li>
+<li>
+<p>$token_record["access_token"] - the new opaque access identifier carried in the signed JWT.</p>
+</li>
+<li>
+<p>$token_record["refresh_token"] - the new raw refresh token.</p>
+</li>
+<li>
+<p>$token_record["access_token_expire"] - the access-token expiry as a Unix timestamp, later than last_activity.</p>
+</li>
+<li>
+<p>$token_record["refresh_token_expire"] - the refresh-token expiry as a Unix timestamp, later than last_activity.</p>
+</li>
+<li>
+<p>$token_record["last_activity"] - the initial session activity time as a Unix timestamp.</p>
+</li>
+</ul>
+<p>Persist only SHA-256 hashes of the raw token inputs. Callers can pass a complete record and
+implementations may leave the array unchanged.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -962,12 +1026,12 @@ not rely on storage mutating this array.</p>
   
   <code class="php-type"><a href="class-OAuth2.MissingParametersException.html">\OAuth2\MissingParametersException</a></code><br>
   
-  <div class="item_description"><p>If a required lookup value is null or empty.</p></div>
+  <div class="item_description"><p>If a required identifier or token in the record is absent, null or empty.</p></div>
   
   
   <code class="php-type"><a href="class-OAuth2.InvalidTokenException.html">\OAuth2\InvalidTokenException</a></code><br>
   
-  <div class="item_description"><p>If a value is invalid, a token is unknown, or consumed-token reuse is detected.</p></div>
+  <div class="item_description"><p>If a record field is invalid or a new token conflicts with an existing credential.</p></div>
   
   
   <code class="php-type"><a href="class-OAuth2.AuthSystemException.html">\OAuth2\AuthSystemException</a></code><br>
@@ -993,7 +1057,7 @@ not rely on storage mutating this array.</p>
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-OAuth2.Interfaces.ITokenStorage.php.html#67'>OAuth2/Interfaces/ITokenStorage.php</a>
+  <a href='source-OAuth2.Interfaces.ITokenStorage.php.html#106'>OAuth2/Interfaces/ITokenStorage.php</a>
   </div>
   
 
@@ -1039,65 +1103,59 @@ family before reporting failure.</p>
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $access_token
-            </td>
-            <td>
-                by value
+                <div class="param-name">$access_token</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">?string</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The raw token to verify.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The raw token to verify.</p></div>
+                </div>
+                
             </td>
         </tr>
         
         <tr>
             <td>
-                $user_id
-            </td>
-            <td>
-                by value
+                <div class="param-name">$user_id</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">?string</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The user identifier bound to the token.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The user identifier bound to the token.</p></div>
+                </div>
+                
             </td>
         </tr>
         
         <tr>
             <td>
-                $client_id
-            </td>
-            <td>
-                by value
+                <div class="param-name">$client_id</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">?string</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The client identifier bound to the token.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The client identifier bound to the token.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -1156,7 +1214,7 @@ family before reporting failure.</p>
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-OAuth2.Interfaces.ITokenStorage.php.html#205'>OAuth2/Interfaces/ITokenStorage.php</a>
+  <a href='source-OAuth2.Interfaces.ITokenStorage.php.html#268'>OAuth2/Interfaces/ITokenStorage.php</a>
   </div>
   
 
@@ -1202,65 +1260,59 @@ family before reporting failure.</p>
   <div class="parameter-table">
     <table class="table table-bordered table-striped param_multicolumn">
         <tr>
-        <th>Name</th>
-        <th>Pass type</th>
-        <th>Value type</th>
-        <th>Default value</th>
-        <th>Description</th>
+            <th scope="col">Name</th>
+            <th scope="col">Value type / Description</th>
         </tr>
 
         
         <tr>
             <td>
-                $refresh_token
-            </td>
-            <td>
-                by value
+                <div class="param-name">$refresh_token</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">?string</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The raw token to verify.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The raw token to verify.</p></div>
+                </div>
+                
             </td>
         </tr>
         
         <tr>
             <td>
-                $user_id
-            </td>
-            <td>
-                by value
+                <div class="param-name">$user_id</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">?string</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The user identifier bound to the token.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The user identifier bound to the token.</p></div>
+                </div>
+                
             </td>
         </tr>
         
         <tr>
             <td>
-                $client_id
-            </td>
-            <td>
-                by value
+                <div class="param-name">$client_id</div>
+                <div class="param-pass-type">by value</div>
             </td>
             <td>
                 <code class="php-type">?string</code>
-            </td>
-            <td>
                 
-            </td>
-            <td class="description_column">
-                <p>The client identifier bound to the token.</p>
+                
+                <div class="param-detail">
+                    <strong>Description</strong>
+                    <div class="description_column"><p>The client identifier bound to the token.</p></div>
+                </div>
+                
             </td>
         </tr>
         
@@ -1319,15 +1371,17 @@ family before reporting failure.</p>
   
   <h2>Source code</h2>
   <div class="item_list">
-  <a href='source-OAuth2.Interfaces.ITokenStorage.php.html#238'>OAuth2/Interfaces/ITokenStorage.php</a>
+  <a href='source-OAuth2.Interfaces.ITokenStorage.php.html#301'>OAuth2/Interfaces/ITokenStorage.php</a>
   </div>
                     
                     <div id="footer">
-                        Generated on 2026-11-23 01:21 with <a href="https://github.com/oschildt/PhpDoxy" target="_blank">PhpDoxy</a>
+                        Generated on 2026-11-28 18:22 with <a href="https://github.com/oschildt/PhpDoxy" target="_blank">PhpDoxy</a>
                     </div>                    
                 </div>
             </div>
         </div>
+
+        <div class="to_top" role="button" tabindex="0" aria-label="Back to top"></div>
 
         <script src="resources/jquery-3.2.1.min.js"></script>
         <script src="resources/jquery-ui-1.12.1.min.js"></script>
