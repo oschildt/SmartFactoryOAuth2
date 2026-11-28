@@ -5,8 +5,8 @@
 - Customizable user authentication and storage of the token records
 - Designed based on IoC
 
-For more details see [Presentation](http://php-smart-factory.org/oauth2_presentation.pdf) and
-[OAuth2 API documentation](http://php-smart-factory.org/oauth2/).
+For more details see [Presentation](https://php-smart-factory.org/oauth2_presentation.pdf) and
+[OAuth2 API documentation](https://php-smart-factory.org/oauth2/).
 
 ### Requirements
 
@@ -44,7 +44,7 @@ composer require "smartfactory/oauth2"
   - SQL Server - `database/mssql/create_database.cmd`
   - Oracle - `database/oracle/create_database.cmd`
 
-3. View and study the API documentation in the folder docs or here [OAuth2 API documentation](http://php-smart-factory.org/oauth2/).
+3. View and study the API documentation in the folder docs or here [OAuth2 API documentation](https://php-smart-factory.org/oauth2/).
 
 4. Study the core code of the library SmartFactory and SmartFactory OAuth2 Server.
 
